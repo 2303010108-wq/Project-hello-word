@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World FE & BE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Hello World</h1>
+        <button onclick="getMessage()">Tampilkan Pesan</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        async function getMessage() {
+            const response = await fetch("api.php");
+            const data = await response.json();
+
+            document.getElementById("result").innerHTML =
+                data.message;
+        }
+    </script>
+
+</body>
+</html>
